@@ -1,9 +1,10 @@
 #ifndef CARD_H
 #define CARD_H
 
+#include <stdbool.h>
 // ------------------ CONSTANTS ----------------------
 #define NAME_LEN 30
-#define PHONE_LEN 11   // Phone number: 10 digits + '\0' , ex 0706152446
+#define PHONE_LEN 14   // Phone number: 13 digits + '\0' , ex +994705103241
 #define MAX_BALANCE 50000
 
 // ---------------- ENUMERATIONS ---------------------
@@ -38,9 +39,19 @@ typedef struct
     char phone[PHONE_LEN];
     CardType type;
     int balance;  // floats are not great to work with because of calculation problems
-    Date issueAt;
+    Date issueDate;
     CardStatus status;
 
 } Card;
+
+// -----------------FUNCTIONS FOR CARD--------------------
+ const char *cardTypeToString(CardType type);
+ const char *cardStatusToString(CardStatus status);
+ void printMoney(int qepik);
+ void printCardHeader();
+ void printCardRow(const Card *card);   // passing pointers costs 8 bytes, passing Card costs 100 bytes, everytime) 
+ void printCardDetails(const Card *card);
+ bool isValidDate(Date d);
+ int compareDates(Date a, Date b);
 
 #endif
